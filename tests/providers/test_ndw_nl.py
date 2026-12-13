@@ -933,7 +933,9 @@ def test_mixed_currency_tariffs_are_not_combined(sample_stations):
     station = replace(station, connectors=(connector,))
     tariffs = {
         ("TEST", "eur"): ChargingTariff("EUR", Decimal("0.2"), None, None, None, "NDW"),
-        ("TEST", "usd"): ChargingTariff("USD", Decimal("0.18"), None, None, None, "NDW"),
+        ("TEST", "usd"): ChargingTariff(
+            "USD", Decimal("0.18"), None, None, None, "NDW"
+        ),
     }
 
     assert _with_station_tariff(station, tariffs).tariff is None
@@ -1347,7 +1349,9 @@ async def test_tariff_feed_scopes_by_party_id_and_keeps_latest_duplicate():
         ).encode()
     )
     provider = NdwDotNlProvider(FakeSession([FakeResponse(body, raw=True)]))
-    tariffs = await provider._async_get_tariffs({("CPO1", "shared"), ("CPO2", "shared")})
+    tariffs = await provider._async_get_tariffs(
+        {("CPO1", "shared"), ("CPO2", "shared")}
+    )
 
     assert tariffs[("CPO1", "shared")] is not None
     assert tariffs[("CPO1", "shared")].price_per_kwh == Decimal("0.363")
@@ -1393,8 +1397,12 @@ def test_station_tariff_remains_unknown_when_connector_groups_differ(sample_stat
     second = replace(station.connectors[1], tariff_ids=("second",))
     station = replace(station, connectors=(first, second))
     tariffs = {
-        ("TEST", "first"): ChargingTariff("EUR", Decimal("0.2"), None, None, None, "NDW"),
-        ("TEST", "second"): ChargingTariff("EUR", Decimal("0.3"), None, None, None, "NDW"),
+        ("TEST", "first"): ChargingTariff(
+            "EUR", Decimal("0.2"), None, None, None, "NDW"
+        ),
+        ("TEST", "second"): ChargingTariff(
+            "EUR", Decimal("0.3"), None, None, None, "NDW"
+        ),
     }
 
     resolved = _with_station_tariff(station, tariffs)
@@ -1428,8 +1436,12 @@ def test_connector_with_conflicting_tariffs_is_ambiguous(sample_stations):
     connector = replace(station.connectors[0], tariff_ids=("first", "second"))
     station = replace(station, connectors=(connector,))
     tariffs = {
-        ("TEST", "first"): ChargingTariff("EUR", Decimal("0.2"), None, None, None, "NDW"),
-        ("TEST", "second"): ChargingTariff("EUR", Decimal("0.3"), None, None, None, "NDW"),
+        ("TEST", "first"): ChargingTariff(
+            "EUR", Decimal("0.2"), None, None, None, "NDW"
+        ),
+        ("TEST", "second"): ChargingTariff(
+            "EUR", Decimal("0.3"), None, None, None, "NDW"
+        ),
     }
 
     resolved = _with_station_tariff(station, tariffs)
