@@ -1344,6 +1344,7 @@ async def test_tariff_feed_scopes_by_party_id_and_keeps_latest_duplicate():
             [
                 _record("CPO1", 0.2, "2026-01-01T00:00:00Z"),
                 _record("CPO1", 0.3, "2026-02-01T00:00:00Z"),
+                _record("CPO1", 0.1, "2026-01-15T00:00:00Z"),
                 _record("CPO2", 0.5, "2026-01-15T00:00:00Z"),
             ]
         ).encode()
